@@ -27,6 +27,30 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "pulse",
+    name: "Pulse",
+    description:
+      "Self-hosted uptime monitor. Checks websites and servers, keeps the history and sends a Discord message when something goes down.",
+    tech: ["Rust", "TypeScript", "Python", "C#", "SQLite"],
+    githubUrl: "https://github.com/triagesouth/pulse",
+    featured: true,
+    details: {
+      problem:
+        "Most monitoring tools are either paid services or big setups with a database server, a queue and a dozen containers. For a few websites and servers that's way too much.",
+      solution:
+        "Pulse is a single Rust binary with SQLite. It runs the checks, stores the results and serves a REST API plus a dashboard written in TypeScript. On top of that there's a Python CLI for the terminal and scripts, and a small C# tray app for Windows.",
+      highlights: [
+        "HTTP checks with optional expected status code and keyword, plus TCP port checks",
+        "A monitor only counts as down after two failed checks in a row, so single dropped requests don't trigger alerts",
+        "Incidents are opened and closed automatically, with Discord alerts for both",
+        "Dashboard with 24h uptime bars, response times and incident history",
+        "CLI exits with code 1 when something is down, so it works in cron jobs and CI",
+        "Windows tray icon that turns red on outages and can start with Windows",
+        "Optional API token for write access, old results are cleaned up after 30 days",
+      ],
+    },
+  },
+  {
     slug: "myandroid",
     name: "MyAndroid",
     description:
