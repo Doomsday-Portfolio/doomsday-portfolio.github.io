@@ -26,7 +26,7 @@ export function RoleRotator({ roles }: { roles: readonly string[] }) {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="whitespace-nowrap"
         >
-          {/* gradient text on an inner span — background-clip breaks with filter on the same element */}
+          {/* gradient text on an inner span - background-clip breaks with filter on the same element */}
           <span className="text-accent-gradient font-medium">{roles[index]}</span>
         </motion.span>
       </AnimatePresence>

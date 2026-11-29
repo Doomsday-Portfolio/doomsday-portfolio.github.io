@@ -31,7 +31,7 @@ export function ProjectPreview({ project, className, priority }: { project: Proj
     <div
       className={cn("relative overflow-hidden bg-surface-2", className)}
       role="img"
-      aria-label={`${project.name} — no screenshot available`}
+      aria-label={`${project.name} - no screenshot available`}
     >
       <div
         className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"

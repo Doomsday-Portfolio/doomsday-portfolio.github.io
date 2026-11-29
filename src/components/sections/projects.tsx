@@ -93,7 +93,7 @@ export function Projects() {
       description="Things I've built. Some are finished, others are still growing."
     >
       {projects.length === 0 ? (
-        <p className="text-muted">No projects yet — add them in src/config/projects.ts.</p>
+        <p className="text-muted">No projects yet - add them in src/config/projects.ts.</p>
       ) : (
         <div className="space-y-6">
           {featured.length > 0 && (

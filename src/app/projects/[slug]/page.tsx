@@ -33,7 +33,7 @@ export default function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
 function ProjectSkeleton() {
   return (
     <div className="mx-auto max-w-4xl px-5 pt-32 pb-24 sm:px-8" aria-busy="true">
-      <span className="sr-only">Loading project…</span>
+      <span className="sr-only">Loading project...</span>
       <div className="skeleton h-4 w-28" />
       <div className="skeleton mt-12 h-3 w-24" />
       <div className="skeleton mt-4 h-14 w-2/3" />

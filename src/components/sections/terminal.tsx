@@ -50,7 +50,7 @@ function run(cmd: string): ReactNode | "clear" {
     case "whoami":
       return (
         <p>
-          {display(siteConfig.name)} <span className="text-muted">— {siteConfig.roles[0]}</span>
+          {display(siteConfig.name)} <span className="text-muted">- {siteConfig.roles[0]}</span>
         </p>
       );
     case "stack":
@@ -71,7 +71,7 @@ function run(cmd: string): ReactNode | "clear" {
             <p key={p.slug}>
               <span className="text-accent">▸ {p.name}</span>
               {p.placeholder && <span className="text-amber-300"> [placeholder]</span>}
-              <span className="text-muted"> — {p.tech.join(" · ")}</span>
+              <span className="text-muted"> - {p.tech.join(" · ")}</span>
             </p>
           ))}
           <p className="pt-1 text-subtle">
@@ -86,7 +86,7 @@ function run(cmd: string): ReactNode | "clear" {
       if (args[0] !== "--no-open") window.open(githubUrl, "_blank", "noopener,noreferrer");
       return (
         <p>
-          Opening <A href={githubUrl}>github.com/{siteConfig.githubUsername}</A> …
+          Opening <A href={githubUrl}>github.com/{siteConfig.githubUsername}</A> ...
         </p>
       );
     case "contact":
@@ -199,7 +199,7 @@ export function Terminal() {
         <span className="h-3 w-3 rounded-full bg-[#ff5f57]/80" aria-hidden="true" />
         <span className="h-3 w-3 rounded-full bg-[#febc2e]/80" aria-hidden="true" />
         <span className="h-3 w-3 rounded-full bg-[#28c840]/80" aria-hidden="true" />
-        <span className="ml-3 font-mono text-xs text-subtle">guest@portfolio — zsh</span>
+        <span className="ml-3 font-mono text-xs text-subtle">guest@portfolio - zsh</span>
       </div>
 
       {/* Click anywhere to focus the input */}
@@ -239,7 +239,7 @@ export function Terminal() {
             spellCheck={false}
             enterKeyHint="send"
             className="min-w-0 flex-1 bg-transparent text-fg caret-accent outline-none focus-visible:outline-none"
-            placeholder="type a command…"
+            placeholder="type a command..."
           />
         </div>
       </div>

@@ -1,8 +1,8 @@
 /**
- * Projects — only real work.
+ * Projects - only real work.
  *
  * - `image` is a path inside /public (e.g. "/projects/my-app.png").
- *   Without an image, a generated abstract preview is shown — it is
+ *   Without an image, a generated abstract preview is shown - it is
  *   labelled "No screenshot" so it can't be mistaken for a real one.
  * - `details` enables a detail page at /projects/[slug].
  * - `placeholder: true` renders a visible "Placeholder" badge.
@@ -64,7 +64,7 @@ export const projects: Project[] = [
       solution:
         "MyAndroid is a single app that replaces the home screen. It's written in Kotlin with Jetpack Compose and bundles the launcher, a theme engine, a swipe-down Control Center and widgets, all running as a normal app without root.",
       highlights: [
-        "Home pages with folders (drag one app onto another), dock, search and an A–Z list",
+        "Home pages with folders (drag one app onto another), dock, search and an A-Z list",
         "Theme engine with 11 built-in themes, a live-preview editor and JSON import/export",
         "Ready-made looks like iPhone, Glass, OLED and Neon in one tap",
         "Icon packs, tinted or white icons, custom names and icons per app",
@@ -72,6 +72,27 @@ export const projects: Project[] = [
         "Widgets for weather (Open-Meteo), calendar, battery, alarm, storage and world clock",
         "Backup and restore of everything in one file, German and English UI",
         "No account, no tracking, no ads",
+      ],
+    },
+  },
+  {
+    slug: "taskify",
+    name: "Taskify",
+    description:
+      "Lightweight task manager for Windows. Live CPU, memory and disk graphs, a searchable process list and one-click end task.",
+    tech: ["C#", "WPF", ".NET", "MVVM"],
+    githubUrl: "https://github.com/triagesouth/taskify",
+    details: {
+      problem:
+        "Most of the time you open Task Manager for one thing: see what's using the CPU or memory and close it. The built-in one shows a lot more than that.",
+      solution:
+        "Taskify is a small WPF app that shows exactly that. It reads Windows performance counters every second, draws the last minute as graphs and lists all processes sorted by CPU usage.",
+      highlights: [
+        "Live CPU, memory and disk graphs for the last 60 seconds",
+        "Process list sorted by CPU, with search by name",
+        "End a process with one click",
+        "Closing the window keeps it running in the tray",
+        "Dark custom window design, built with MVVM",
       ],
     },
   },

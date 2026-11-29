@@ -1,5 +1,5 @@
 /**
- * Tech stack — edit freely. Only names and categories are listed;
+ * Tech stack - edit freely. Only names and categories are listed;
  * no experience levels are shown on purpose.
  *
  * `icon` must be a key of the icon map in `src/components/ui/tech-icon.tsx`.

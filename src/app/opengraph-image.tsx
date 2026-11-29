@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { display, siteConfig } from "@/config/site";
 
-export const alt = `${display(siteConfig.name)} — ${siteConfig.headline}`;
+export const alt = `${display(siteConfig.name)} - ${siteConfig.headline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

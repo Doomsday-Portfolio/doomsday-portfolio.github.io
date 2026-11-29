@@ -17,15 +17,15 @@ Then open http://localhost:3000.
 
 Content lives in `src/config/`:
 
-- `site.ts` – name, texts, Discord, GitHub username, repos to hide
-- `tech.ts` – tech stack
-- `projects.ts` – projects (with optional detail page)
-- `experience.ts` – timeline (hidden while empty)
+- `site.ts` - name, texts, Discord, GitHub username, repos to hide
+- `tech.ts` - tech stack
+- `projects.ts` - projects (with optional detail page)
+- `experience.ts` - timeline (hidden while empty)
 
 Optional env vars (see `.env.example`):
 
-- `NEXT_PUBLIC_SITE_URL` – public URL, used for SEO
-- `GITHUB_TOKEN` – raises the GitHub API limit. Server-side only.
+- `NEXT_PUBLIC_SITE_URL` - public URL, used for SEO
+- `GITHUB_TOKEN` - raises the GitHub API limit. Server-side only.
 
 ## Scripts
 

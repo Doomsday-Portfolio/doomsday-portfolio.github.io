@@ -1,14 +1,12 @@
 /**
- * ─────────────────────────────────────────────────────────────
  *  Central site configuration
- * ─────────────────────────────────────────────────────────────
  *  Everything personal lives here. Values wrapped in [brackets]
  *  are PLACEHOLDERS and are rendered with a visible "placeholder"
  *  marker until you replace them.
  *
  *  The GitHub username can also be set via the
  *  NEXT_PUBLIC_GITHUB_USERNAME environment variable (takes precedence).
- *  It is not a secret — the optional GITHUB_TOKEN stays server-only.
+ *  It is not a secret - the optional GITHUB_TOKEN stays server-only.
  */
 
 export type Availability = "available" | "limited" | "unavailable";
@@ -33,13 +31,13 @@ export const siteConfig = {
     label: "Open to new projects",
   },
 
-  /** GitHub username — the whole GitHub section is driven by this. */
+  /** GitHub username - the whole GitHub section is driven by this. */
   githubUsername: process.env.NEXT_PUBLIC_GITHUB_USERNAME || "triagesouth",
   /** Public repos that should not appear in the repository list. */
   githubHiddenRepos: ["Finanzamtangestellte"] as string[],
 
   contact: {
-    /** Discord username — shown with a copy button. */
+    /** Discord username - shown with a copy button. */
     discord: "triagesouth",
   },
 

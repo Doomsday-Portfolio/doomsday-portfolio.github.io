@@ -14,12 +14,12 @@ const description = display(siteConfig.description);
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: { default: `${name} — ${siteConfig.roles[0]}`, template: `%s — ${name}` },
+  title: { default: `${name} - ${siteConfig.roles[0]}`, template: `%s - ${name}` },
   description,
   authors: [{ name }],
   openGraph: {
     type: "website",
-    title: `${name} — ${siteConfig.headline}`,
+    title: `${name} - ${siteConfig.headline}`,
     description,
     siteName: name,
     url: "/",

@@ -1,5 +1,5 @@
 /**
- * GitHub data layer — runs on the server only.
+ * GitHub data layer - runs on the server only.
  *
  * - Public REST API works without a token (60 req/h per IP).
  * - Optional GITHUB_TOKEN (server env, never exposed to the client)
@@ -130,7 +130,7 @@ interface RawRepo {
 
 async function fetchAllRepos(username: string): Promise<RawRepo[]> {
   const all: RawRepo[] = [];
-  // Up to 300 repos — plenty for a personal portfolio, bounded for rate limits.
+  // Up to 300 repos - plenty for a personal portfolio, bounded for rate limits.
   for (let page = 1; page <= 3; page++) {
     const batch = await gh<RawRepo[]>(
       `/users/${username}/repos?type=owner&sort=pushed&per_page=100&page=${page}`,
