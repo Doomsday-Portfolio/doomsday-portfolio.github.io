@@ -1,45 +1,31 @@
 "use client";
 
-import { AlertTriangle, RotateCw, Settings } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import type { GitHubErrorCode } from "@/lib/github";
-import { cn } from "@/lib/utils";
 
 const HINTS: Partial<Record<GitHubErrorCode, string>> = {
-  invalid_username: "Set NEXT_PUBLIC_GITHUB_USERNAME in .env.local or githubUsername in src/config/site.ts.",
-  not_found: "Check that the configured GitHub username is correct.",
-  rate_limited: "Add a GITHUB_TOKEN to .env.local to raise the API limit.",
+  invalid_username: "Set the GitHub username in src/config/site.ts.",
+  not_found: "Check that the GitHub username is right.",
+  rate_limited: "GitHub's rate limit was hit. Adding a GITHUB_TOKEN helps.",
 };
 
-export function GitHubError({ code, message, username }: { code: GitHubErrorCode; message: string; username: string }) {
+export function GitHubError({ code, message }: { code: GitHubErrorCode; message: string }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
-  const configIssue = code === "invalid_username";
-  const Icon = configIssue ? Settings : AlertTriangle;
 
   return (
-    <div role="alert" className="glass flex flex-col items-start gap-4 rounded-2xl p-8 sm:flex-row sm:items-center">
-      <span className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-full border", configIssue ? "border-accent/30 text-accent" : "border-amber-400/30 text-amber-300")}>
-        <Icon size={18} aria-hidden="true" />
-      </span>
-      <div className="flex-1">
-        <p className="font-medium text-fg">{configIssue ? "GitHub is not configured yet" : "Couldn't load GitHub data"}</p>
-        <p className="mt-1 text-sm text-muted">
-          {message}
-          {HINTS[code] && <span className="block text-subtle">{HINTS[code]}</span>}
-        </p>
-      </div>
-      {!configIssue && (
+    <div role="alert" className="text-muted">
+      <p>Couldn&apos;t load GitHub data right now ({message.toLowerCase().replace(/\.$/, "")}).</p>
+      {HINTS[code] && <p className="mt-1 text-sm text-subtle">{HINTS[code]}</p>}
+      {code !== "invalid_username" && (
         <button
           type="button"
           onClick={() => startTransition(() => router.refresh())}
           disabled={pending}
-          className="inline-flex h-10 items-center gap-2 rounded-full border border-line px-4 text-sm text-fg transition-colors hover:border-line-strong hover:bg-white/5 disabled:opacity-60"
-          aria-label={`Retry loading GitHub data for ${username}`}
+          className="mt-3 font-mono text-sm text-fg underline decoration-subtle underline-offset-4 hover:decoration-accent disabled:opacity-50"
         >
-          <RotateCw size={14} className={cn(pending && "animate-spin")} aria-hidden="true" />
-          Retry
+          {pending ? "retrying..." : "try again"}
         </button>
       )}
     </div>

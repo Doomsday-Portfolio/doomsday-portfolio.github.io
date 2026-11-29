@@ -43,19 +43,7 @@ const icons: Record<Exclude<TechIconKey, "vscode">, SimpleIcon> = {
   docker: siDocker,
 };
 
-/** Brand colors that are too dark on a black background get lifted to white or a lighter tint. */
-const DARK_BRANDS = new Set<TechIconKey>(["nextjs", "github", "rust", "java"]);
-const LIGHTER: Partial<Record<TechIconKey, string>> = { sqlite: "#4FA3D1", csharp: "#9B7BE8" };
-
-export function techColor(key: TechIconKey): string {
-  if (key === "vscode") return "#3B9BEA";
-  if (DARK_BRANDS.has(key)) return "#FFFFFF";
-  const lighter = LIGHTER[key];
-  if (lighter) return lighter;
-  return `#${icons[key].hex}`;
-}
-
-export function TechIcon({ icon, size = 22 }: { icon: TechIconKey; size?: number }) {
+export function TechIcon({ icon, size = 16 }: { icon: TechIconKey; size?: number }) {
   if (icon === "vscode") return <Code2 size={size} aria-hidden="true" />;
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true">

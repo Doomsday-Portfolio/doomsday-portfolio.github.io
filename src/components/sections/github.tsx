@@ -6,12 +6,7 @@ import { siteConfig } from "@/config/site";
 
 export function GitHub() {
   return (
-    <Section
-      id="github"
-      eyebrow="GitHub"
-      title="On GitHub."
-      description="Pulled live from my GitHub profile."
-    >
+    <Section id="github" title="GitHub">
       <Suspense fallback={<GitHubSkeleton />}>
         <GitHubContent username={siteConfig.githubUsername} />
       </Suspense>

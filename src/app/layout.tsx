@@ -1,35 +1,36 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { Background } from "@/components/layout/background";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/navbar";
-import { display, githubUrl, siteConfig } from "@/config/site";
+import { Header } from "@/components/layout/header";
+import { githubUrl, siteConfig } from "@/config/site";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-plex-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
 
-const name = display(siteConfig.name);
-const description = display(siteConfig.description);
+const { name, role, description } = siteConfig;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: { default: `${name} - ${siteConfig.roles[0]}`, template: `%s - ${name}` },
+  title: { default: `${name} - ${role}`, template: `%s - ${name}` },
   description,
   authors: [{ name }],
-  openGraph: {
-    type: "website",
-    title: `${name} - ${siteConfig.headline}`,
-    description,
-    siteName: name,
-    url: "/",
-  },
+  openGraph: { type: "website", title: `${name} - ${role}`, description, siteName: name, url: "/" },
   twitter: { card: "summary_large_image", title: name, description },
-  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050507",
+  themeColor: "#121211",
   colorScheme: "dark",
 };
 
@@ -37,7 +38,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name,
-  jobTitle: siteConfig.roles[0],
+  jobTitle: role,
   address: { "@type": "PostalAddress", addressCountry: "DE" },
   url: siteConfig.url,
   sameAs: [githubUrl],
@@ -45,18 +46,19 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${plexSans.variable} ${plexMono.variable}`}>
       <body className="min-h-dvh">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-fg focus:px-3 focus:py-1.5 focus:text-bg"
         >
           Skip to content
         </a>
-        <Background />
-        <Navbar />
-        <main id="main">{children}</main>
-        <Footer />
+        <div className="mx-auto max-w-3xl px-5 sm:px-8">
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </div>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}

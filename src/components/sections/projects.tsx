@@ -1,124 +1,61 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/ui/section";
-import { Reveal } from "@/components/ui/reveal";
-import { GithubIcon } from "@/components/ui/brand-icons";
-import { PlaceholderBadge } from "@/components/ui/placeholder-badge";
-import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { projects, type Project } from "@/config/projects";
-import { cn } from "@/lib/utils";
-import { ProjectPreview } from "./project-preview";
 
-function ProjectLinks({ project }: { project: Project }) {
+export function ProjectLinks({ project }: { project: Project }) {
   return (
-    <div className="relative z-10 flex items-center gap-1">
+    <span className="flex shrink-0 gap-4 font-mono text-xs text-subtle">
       {project.githubUrl && (
-        <a
-          href={project.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="grid h-9 w-9 place-items-center rounded-full text-muted transition-colors hover:bg-white/5 hover:text-fg"
-          aria-label={`${project.name} source code on GitHub`}
-        >
-          <GithubIcon size={16} />
+        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="hover:text-fg">
+          source ↗
         </a>
       )}
       {project.liveUrl && (
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="grid h-9 w-9 place-items-center rounded-full text-muted transition-colors hover:bg-white/5 hover:text-fg"
-          aria-label={`${project.name} live demo`}
-        >
-          <ArrowUpRight size={18} />
+        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="hover:text-fg">
+          live ↗
         </a>
       )}
-    </div>
-  );
-}
-
-function ProjectCard({ project, featured, wide }: { project: Project; featured?: boolean; wide?: boolean }) {
-  return (
-    <SpotlightCard className={cn("group flex h-full flex-col overflow-hidden transition-transform duration-500 hover:-translate-y-1", wide && "lg:flex-row")}>
-      <ProjectPreview
-        project={project}
-        className={cn(
-          "border-b border-line",
-          featured ? "aspect-[16/9]" : "aspect-[16/8]",
-          wide && "lg:aspect-auto lg:min-h-80 lg:w-1/2 lg:shrink-0 lg:border-r lg:border-b-0",
-        )}
-      />
-      <div className={cn("flex flex-1 flex-col p-6", wide && "lg:p-10")}>
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              {featured && <span className="font-mono text-[10px] tracking-[0.2em] text-accent uppercase">Featured</span>}
-              {project.placeholder && <PlaceholderBadge />}
-            </div>
-            <h3 className="mt-1.5 text-lg font-medium text-fg">
-              {project.details ? (
-                <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0">
-                  {project.name}
-                </Link>
-              ) : (
-                project.name
-              )}
-            </h3>
-          </div>
-          <ProjectLinks project={project} />
-        </div>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{project.description}</p>
-        <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
-          {project.tech.map((t) => (
-            <li key={t} className="rounded-md border border-line bg-white/[0.02] px-2 py-0.5 font-mono text-[11px] text-muted">
-              {t}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </SpotlightCard>
+    </span>
   );
 }
 
 export function Projects() {
-  const featured = projects.filter((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
-
   return (
-    <Section
-      id="projects"
-      eyebrow="Projects"
-      title="Projects."
-      description="Things I've built. Some are finished, others are still growing."
-    >
+    <Section id="projects" title="Projects">
       {projects.length === 0 ? (
-        <p className="text-muted">No projects yet - add them in src/config/projects.ts.</p>
+        <p className="text-muted">Nothing here yet.</p>
       ) : (
-        <div className="space-y-6">
-          {featured.length > 0 && (
-            <div className={cn("grid gap-6", featured.length > 1 && "md:grid-cols-2")}>
-              {featured.map((p, i) => {
-                // With an odd number of featured projects the last one spans the full row.
-                const wide = featured.length % 2 === 1 && i === featured.length - 1;
-                return (
-                  <Reveal key={p.slug} delay={i * 0.08} className={cn("h-full", wide && "md:col-span-2")}>
-                    <ProjectCard project={p} featured wide={wide} />
-                  </Reveal>
-                );
-              })}
-            </div>
-          )}
-          {rest.length > 0 && (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {rest.map((p, i) => (
-                <Reveal key={p.slug} delay={i * 0.06} className="h-full">
-                  <ProjectCard project={p} />
-                </Reveal>
-              ))}
-            </div>
-          )}
-        </div>
+        <ul className="divide-y divide-line">
+          {projects.map((p) => (
+            <li key={p.slug} className="py-6 first:pt-0">
+              {p.image && (
+                <Image
+                  src={p.image}
+                  alt={`Screenshot of ${p.name}`}
+                  width={1200}
+                  height={675}
+                  sizes="(min-width: 768px) 720px, 100vw"
+                  className="mb-5 rounded border border-line"
+                />
+              )}
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h3 className="text-lg font-medium">
+                  {p.details ? (
+                    <Link href={`/projects/${p.slug}`} className="hover:text-accent">
+                      {p.name}
+                    </Link>
+                  ) : (
+                    p.name
+                  )}
+                </h3>
+                <ProjectLinks project={p} />
+              </div>
+              <p className="mt-2 max-w-2xl leading-relaxed text-fg/85">{p.description}</p>
+              <p className="mt-3 font-mono text-xs text-subtle">{p.tech.join(" · ")}</p>
+            </li>
+          ))}
+        </ul>
       )}
     </Section>
   );

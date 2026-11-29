@@ -8,30 +8,21 @@ import { TechStack } from "@/components/sections/tech-stack";
 import { Terminal } from "@/components/sections/terminal";
 import { Section } from "@/components/ui/section";
 import { experience } from "@/config/experience";
-import { Reveal } from "@/components/ui/reveal";
 
 export default function Home() {
   return (
     <>
       <Hero />
       <About />
-      <TechStack />
       <Projects />
+      <TechStack />
       <GitHub />
       {experience.length > 0 && <Experience />}
-      <Section
-        id="terminal"
-        eyebrow="Terminal"
-        title="Or use the terminal."
-        description={
-          <>
-            Same info, different format. Type <code className="font-mono text-fg">help</code> to see what works.
-          </>
-        }
-      >
-        <Reveal className="mx-auto max-w-3xl">
-          <Terminal />
-        </Reveal>
+      <Section id="terminal" title="Terminal">
+        <p className="mb-5 text-muted">
+          Same info, different format. Try <code className="font-mono text-fg">help</code>.
+        </p>
+        <Terminal />
       </Section>
       <Contact />
     </>
