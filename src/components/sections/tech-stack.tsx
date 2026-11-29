@@ -5,15 +5,18 @@ import { techStack } from "@/config/tech";
 export function TechStack() {
   return (
     <Section id="stack" title="Stack">
-      <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+      <div className="space-y-6">
         {techStack.map((category) => (
-          <div key={category.title}>
-            <h3 className="mb-3 font-mono text-xs text-subtle">{category.title.toLowerCase()}</h3>
-            <ul className="space-y-2">
+          <div key={category.title} className="grid gap-3 sm:grid-cols-[10rem_1fr]">
+            <h3 className="pt-1.5 font-mono text-xs text-subtle">{category.title.toLowerCase()}</h3>
+            <ul className="flex flex-wrap gap-2">
               {category.items.map((item) => (
-                <li key={item.name} className="flex items-center gap-3 text-fg/90">
-                  <span className="text-subtle">
-                    <TechIcon icon={item.icon} />
+                <li
+                  key={item.name}
+                  className="flex items-center gap-2 rounded-md border border-line bg-surface/50 px-3 py-1.5 text-sm text-fg/90 transition-colors hover:border-accent/60"
+                >
+                  <span className="text-muted">
+                    <TechIcon icon={item.icon} size={14} />
                   </span>
                   {item.name}
                 </li>
