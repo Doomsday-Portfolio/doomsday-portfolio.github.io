@@ -4,6 +4,10 @@ My personal website. Next.js 16, TypeScript and Tailwind CSS.
 
 The GitHub section pulls live data from the GitHub API (profile, repos, contribution graph) and caches it for an hour on the server.
 
+## Quick start (Windows)
+
+Double-click `start.bat`. It installs the packages on the first run and opens the site in your browser.
+
 ## Run it locally
 
 ```bash
