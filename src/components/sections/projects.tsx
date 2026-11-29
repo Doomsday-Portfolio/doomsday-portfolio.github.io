@@ -14,7 +14,7 @@ export function ProjectLinks({ project }: { project: Project }) {
       )}
       {project.liveUrl && (
         <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="hover:text-accent">
-          live ↗
+          {project.liveLabel ?? "live"} ↗
         </a>
       )}
     </span>

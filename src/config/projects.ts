@@ -10,6 +10,8 @@ export interface Project {
   tech: string[];
   githubUrl?: string;
   liveUrl?: string;
+  /** Text for the live link, "live" by default. */
+  liveLabel?: string;
   image?: string;
   details?: {
     problem: string;
@@ -40,6 +42,29 @@ export const projects: Project[] = [
         "Widgets for weather, calendar, battery, alarms, storage and world clock",
         "Backup and restore in one file, works in German and English",
         "No account, no tracking, no ads",
+      ],
+    },
+  },
+  {
+    slug: "cctl-tiertagger",
+    name: "CCTL Tiertagger",
+    description:
+      "Minecraft mod that shows players' PvP tiers right above their nametag, pulled live from CCTiers. About 1.8k downloads on Modrinth.",
+    tech: ["Java", "Fabric", "Minecraft"],
+    liveUrl: "https://modrinth.com/mod/cctl-tiertagger",
+    liveLabel: "modrinth",
+    details: {
+      problem:
+        "In PvP you want to know who you're up against. Looking up every player's tier on a website mid-game isn't really an option.",
+      solution:
+        "The mod fetches the rankings from CCTiers and puts them straight into the game, above each player's nametag. It's the official tier display mod for CCTiers.",
+      highlights: [
+        "Tiers above nametags, live from CCTiers, optionally with MC Tiers and Sub Tiers",
+        "Detects the current gamemode and shows the matching ranking",
+        "Sword, Crystal, NethPot, Potion, Mace, UHC, Axe, SMP and more",
+        "Player search with tiers, peaks, region, points and global rank",
+        "Custom layouts, icons, colors and presets",
+        "Runs on Fabric for Minecraft 1.21 up to 26.3",
       ],
     },
   },
