@@ -10,6 +10,11 @@ export type TechIconKey =
   | "typescript"
   | "python"
   | "kotlin"
+  | "go"
+  | "rust"
+  | "java"
+  | "csharp"
+  | "sqlite"
   | "react"
   | "nextjs"
   | "tailwind"
@@ -38,6 +43,10 @@ export const techStack: TechCategory[] = [
       { name: "JavaScript", icon: "javascript" },
       { name: "TypeScript", icon: "typescript" },
       { name: "Python", icon: "python" },
+      { name: "Go", icon: "go" },
+      { name: "Rust", icon: "rust" },
+      { name: "Java", icon: "java" },
+      { name: "C#", icon: "csharp" },
       { name: "Kotlin", icon: "kotlin" },
     ],
   },
@@ -54,6 +63,7 @@ export const techStack: TechCategory[] = [
     items: [
       { name: "Node.js", icon: "nodejs" },
       { name: "PostgreSQL", icon: "postgresql" },
+      { name: "SQLite", icon: "sqlite" },
       { name: "Supabase", icon: "supabase" },
     ],
   },

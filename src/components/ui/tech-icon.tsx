@@ -1,14 +1,19 @@
 import {
   siDocker,
+  siDotnet,
   siGit,
   siGithub,
+  siGo,
   siJavascript,
   siKotlin,
   siNextdotjs,
   siNodedotjs,
+  siOpenjdk,
   siPostgresql,
   siPython,
   siReact,
+  siRust,
+  siSqlite,
   siSupabase,
   siTailwindcss,
   siTypescript,
@@ -22,6 +27,11 @@ const icons: Record<Exclude<TechIconKey, "vscode">, SimpleIcon> = {
   typescript: siTypescript,
   python: siPython,
   kotlin: siKotlin,
+  go: siGo,
+  rust: siRust,
+  java: siOpenjdk,
+  csharp: siDotnet,
+  sqlite: siSqlite,
   react: siReact,
   nextjs: siNextdotjs,
   tailwind: siTailwindcss,
@@ -33,12 +43,15 @@ const icons: Record<Exclude<TechIconKey, "vscode">, SimpleIcon> = {
   docker: siDocker,
 };
 
-/** Brand colors that are too dark on a black background get lifted to white. */
-const DARK_BRANDS = new Set<TechIconKey>(["nextjs", "github"]);
+/** Brand colors that are too dark on a black background get lifted to white or a lighter tint. */
+const DARK_BRANDS = new Set<TechIconKey>(["nextjs", "github", "rust", "java"]);
+const LIGHTER: Partial<Record<TechIconKey, string>> = { sqlite: "#4FA3D1", csharp: "#9B7BE8" };
 
 export function techColor(key: TechIconKey): string {
   if (key === "vscode") return "#3B9BEA";
   if (DARK_BRANDS.has(key)) return "#FFFFFF";
+  const lighter = LIGHTER[key];
+  if (lighter) return lighter;
   return `#${icons[key].hex}`;
 }
 

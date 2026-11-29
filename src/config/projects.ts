@@ -27,6 +27,29 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "snip",
+    name: "snip",
+    description:
+      "URL shortener with click statistics. Most of the logic runs inside PostgreSQL, with a Go server, a Python CLI and a Java load tester.",
+    tech: ["Go", "PostgreSQL", "PL/pgSQL", "Python", "Java"],
+    githubUrl: "https://github.com/triagesouth/snip",
+    featured: true,
+    details: {
+      problem:
+        "A short link service sounds simple, but it has a few tricky parts: counting clicks correctly when many come in at once, enforcing click limits without race conditions and keeping statistics without storing personal data.",
+      solution:
+        "The rules live in PL/pgSQL functions, so every redirect is one database call that checks the link, counts the click and stores it. The Go server handles HTTP, runs the migrations on startup and keeps the API small. A Python CLI covers daily use and a Java tool with virtual threads tests it under load.",
+      highlights: [
+        "Expiry and click limits are checked inside the UPDATE, so a link limited to 100 clicks stops at exactly 100 even with 200 parallel requests (tested)",
+        "Clicks per day, unique visitors and top referrers, rolled up by a trigger",
+        "Visitors are a daily-salted hash, no IP addresses are stored",
+        "Random codes without look-alike characters, or custom codes",
+        "SQL tests that run inside a transaction and roll back",
+        "Java load tester: about 870 redirects per second locally on a single hot link",
+      ],
+    },
+  },
+  {
     slug: "pulse",
     name: "Pulse",
     description:

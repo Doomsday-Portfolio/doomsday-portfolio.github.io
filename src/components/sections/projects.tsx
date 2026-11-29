@@ -98,11 +98,15 @@ export function Projects() {
         <div className="space-y-6">
           {featured.length > 0 && (
             <div className={cn("grid gap-6", featured.length > 1 && "md:grid-cols-2")}>
-              {featured.map((p, i) => (
-                <Reveal key={p.slug} delay={i * 0.08} className="h-full">
-                  <ProjectCard project={p} featured wide={featured.length === 1} />
-                </Reveal>
-              ))}
+              {featured.map((p, i) => {
+                // With an odd number of featured projects the last one spans the full row.
+                const wide = featured.length % 2 === 1 && i === featured.length - 1;
+                return (
+                  <Reveal key={p.slug} delay={i * 0.08} className={cn("h-full", wide && "md:col-span-2")}>
+                    <ProjectCard project={p} featured wide={wide} />
+                  </Reveal>
+                );
+              })}
             </div>
           )}
           {rest.length > 0 && (
