@@ -12,7 +12,7 @@ export const siteConfig = {
 
   /** Short intro under the name. */
   description:
-    "Developer from Germany. I build web apps, backends, scripts and lately an Android launcher, mostly because I want to know how things work.",
+    "I'm 17, from Germany and still in school. I mostly build small tools and apps that let people set things up the way they like.",
 
   /** Set to false to hide the "open to new projects" line. */
   available: true,
@@ -27,10 +27,11 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
 
   about: [
-    "I'm Doomsday, a developer from Germany. Most of my projects start as a small idea and end up keeping me busy for weeks. Right now that's MyAndroid, a launcher for Android written in Kotlin.",
-    "I like knowing what happens under the hood, so I often build things from scratch instead of grabbing the next library. Web apps, APIs, little tools and scripts, sometimes an app for my own phone.",
+    "I started coding when I was 9 with some basic Python. I kept seeing cool programs other people made and wanted to be able to do that too, so I just kept going.",
+    "Most of what I build are small tools and utilities, stuff that lets people customize things to their liking. MyAndroid started because I was bored and turned into a launcher other people can use to make their phone their own.",
+    "Right now I'm getting really comfortable with HTML and learning Kotlin so I can build apps for Android and Apple devices. Besides that it's school and a bunch of other hobbies.",
   ],
-  interests: ["backend & APIs", "automation", "Android apps", "web apps"],
+  interests: ["small tools", "Android apps", "customization", "websites"],
 };
 
 export const githubUrl = `https://github.com/${siteConfig.githubUsername}`;
