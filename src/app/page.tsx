@@ -22,11 +22,10 @@ export default function Home() {
       <Section
         id="terminal"
         eyebrow="Terminal"
-        title="Prefer the command line?"
+        title="Or use the terminal."
         description={
           <>
-            Explore this portfolio the developer way. Try <code className="font-mono text-fg">help</code>,{" "}
-            <code className="font-mono text-fg">projects</code> or <code className="font-mono text-fg">github</code>.
+            Same info, different format. Type <code className="font-mono text-fg">help</code> to see what works.
           </>
         }
       >

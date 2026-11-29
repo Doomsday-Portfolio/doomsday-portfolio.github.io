@@ -109,7 +109,7 @@ function run(cmd: string): ReactNode | "clear" {
     case "clear":
       return "clear";
     case "sudo":
-      return <p className="text-amber-300">Nice try. 🙂</p>;
+      return <p className="text-amber-300">Permission denied.</p>;
     default:
       return (
         <p className="text-muted">
@@ -124,7 +124,7 @@ const WELCOME: Line = {
   kind: "output",
   content: (
     <p className="text-muted">
-      Welcome! Type <span className="text-accent">help</span> to see available commands.
+      Type <span className="text-accent">help</span> to get started.
     </p>
   ),
 };
