@@ -1,15 +1,24 @@
 import type { ReactNode } from "react";
 
-export function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+interface SectionProps {
+  id: string;
+  title: string;
+  /** Short line under the title. */
+  intro?: ReactNode;
+  children: ReactNode;
+}
+
+export function Section({ id, title, intro, children }: SectionProps) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line py-14">
-      <h2 id={`${id}-title`} className="mb-8 flex items-baseline gap-2 text-xl font-semibold">
-        <span className="font-mono text-base text-accent" aria-hidden="true">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20 border-t border-line py-20">
+      <h2 id={`${id}-title`} className="flex items-baseline gap-3 text-3xl font-semibold tracking-tight">
+        <span className="font-mono text-xl text-accent" aria-hidden="true">
           #
         </span>
         {title}
       </h2>
-      {children}
+      {intro && <p className="mt-3 max-w-2xl text-muted">{intro}</p>}
+      <div className="mt-10">{children}</div>
     </section>
   );
 }

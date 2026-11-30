@@ -83,14 +83,15 @@ function run(cmd: string): ReactNode | "clear" {
 
 export function Terminal() {
   const [lines, setLines] = useState<Line[]>([
-    { id: 0, output: <p className="text-subtle">type help to see what works</p> },
+    { id: 0, input: "whoami", output: run("whoami") as ReactNode },
+    { id: 1, output: <p className="text-subtle">type help to see what works</p> },
   ]);
   const [value, setValue] = useState("");
   const [history, setHistory] = useState<string[]>([]);
   const [cursor, setCursor] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const nextId = useRef(1);
+  const nextId = useRef(2);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight });
@@ -137,7 +138,7 @@ export function Terminal() {
       <div
         ref={scrollRef}
         onClick={() => inputRef.current?.focus()}
-        className="h-72 cursor-text overflow-y-auto p-4"
+        className="h-64 cursor-text overflow-y-auto p-4"
       >
         <div role="log" aria-live="polite" aria-label="Terminal output" className="space-y-1">
           {lines.map((line) => (

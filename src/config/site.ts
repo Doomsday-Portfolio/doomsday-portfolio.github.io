@@ -9,6 +9,12 @@ export const siteConfig = {
   name: "Doomsday",
   role: "Full-Stack Developer",
   location: "Germany",
+  age: 17,
+  startedCodingAt: 9,
+  /** Shown in the profile card and the "right now" box. */
+  learning: ["Kotlin", "HTML"],
+  /** Extra numbers for the stats strip. Only put real numbers here. */
+  stats: [{ value: "1.8k", label: "mod downloads on Modrinth" }],
 
   /** Short intro under the name. */
   description:
