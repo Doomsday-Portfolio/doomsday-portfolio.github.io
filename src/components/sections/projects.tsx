@@ -31,7 +31,7 @@ function ProjectCard({ project: p }: { project: Project }) {
           width={1200}
           height={675}
           sizes="(min-width: 640px) 360px, 100vw"
-          className="mb-4 rounded border border-line"
+          className="mb-4 aspect-[16/10] w-full rounded border border-line object-cover object-top"
         />
       )}
       <div className="flex items-baseline justify-between gap-4">

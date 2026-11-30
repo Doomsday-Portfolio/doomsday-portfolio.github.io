@@ -75,6 +75,7 @@ export const projects: Project[] = [
       "Keeps an eye on websites and servers and pings you on Discord when something goes down.",
     tech: ["Rust", "TypeScript", "Python", "C#", "SQLite"],
     githubUrl: "https://github.com/triagesouth/pulse",
+    image: "/projects/pulse.png",
     details: {
       problem:
         "Most uptime monitors are either paid or way too much setup if you just want to watch a couple of sites.",
@@ -96,6 +97,7 @@ export const projects: Project[] = [
       "Link shortener with click stats. Go for the server, most of the logic is written in SQL inside PostgreSQL.",
     tech: ["Go", "PostgreSQL", "PL/pgSQL", "Python", "Java"],
     githubUrl: "https://github.com/triagesouth/snip",
+    image: "/projects/snip.png",
     details: {
       problem:
         "Short links look simple, but counting clicks right when lots come in at the same time, or stopping a link after exactly 100 clicks, is harder than it sounds.",
@@ -116,6 +118,7 @@ export const projects: Project[] = [
       "Small task manager for Windows. Shows what's eating your CPU and RAM and lets you close it in one click.",
     tech: ["C#", "WPF", ".NET"],
     githubUrl: "https://github.com/triagesouth/taskify",
+    image: "/projects/taskify.png",
     details: {
       problem:
         "Most of the time I open Task Manager for one thing: see what's slowing the PC down and close it. The normal one has way more than that.",

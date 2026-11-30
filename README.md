@@ -2,6 +2,8 @@
 
 My personal website. Next.js 16, TypeScript and Tailwind CSS.
 
+![Portfolio](docs/screenshot.png)
+
 The GitHub section pulls live data from the GitHub API (profile, repos, contribution graph) and caches it for an hour on the server.
 
 ## Quick start (Windows)
