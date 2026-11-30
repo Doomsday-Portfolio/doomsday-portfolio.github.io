@@ -1,7 +1,4 @@
-/**
- * Projects shown on the site, in this order.
- * `image` is a path inside /public, `details` adds a page at /projects/[slug].
- */
+// image = path in /public, details = gets its own page
 
 export interface Project {
   slug: string;
@@ -10,7 +7,7 @@ export interface Project {
   tech: string[];
   githubUrl?: string;
   liveUrl?: string;
-  /** Text for the live link, "live" by default. */
+  // default "live"
   liveLabel?: string;
   image?: string;
   details?: {

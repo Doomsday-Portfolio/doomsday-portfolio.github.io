@@ -2,7 +2,6 @@ import { projects } from "@/config/projects";
 import { siteConfig } from "@/config/site";
 import { techStack } from "@/config/tech";
 
-/** A row of real numbers. Everything is counted from the config, nothing hardcoded here. */
 export function Stats() {
   const languages = techStack.find((c) => c.title.toLowerCase() === "languages")?.items.length ?? 0;
   const items = [

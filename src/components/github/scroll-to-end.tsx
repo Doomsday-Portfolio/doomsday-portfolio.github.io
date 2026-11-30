@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ComponentProps } from "react";
 
-/** Horizontal scroller that starts at the right edge (most recent data). */
+// starts scrolled to the right (newest)
 export function ScrollToEnd(props: ComponentProps<"div">) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {

@@ -57,7 +57,7 @@ function ProfileCard() {
 export function Hero() {
   return (
     <section className="grid items-center gap-12 pt-16 pb-20 sm:pt-24 lg:grid-cols-[1.35fr_1fr]">
-      {/* min-w-0: grid items would otherwise grow to fit the long code lines and overflow on phones */}
+      {/* min-w-0 or the code card overflows on phones */}
       <div className="min-w-0">
         <div className="flex items-center gap-5">
           <Image

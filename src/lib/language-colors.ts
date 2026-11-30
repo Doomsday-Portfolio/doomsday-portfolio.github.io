@@ -1,4 +1,4 @@
-/** Colors for common GitHub languages (subset of github/linguist). */
+// from github/linguist
 const COLORS: Record<string, string> = {
   JavaScript: "#f1e05a",
   TypeScript: "#3178c6",

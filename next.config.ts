@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
-// Static export for GitHub Pages: `next build` writes plain HTML to out/.
-// The GitHub data is fetched during the build, a scheduled workflow rebuilds daily.
+// static export for github pages, build writes to out/
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,

@@ -34,7 +34,6 @@ function RepoRow({ repo }: { repo: GitHubRepo }) {
 }
 
 export async function GitHubContent({ username }: { username: string }) {
-  // Fetched once at build time.
   const result = await getGitHubData(username);
   if (!result.ok) return <GitHubError code={result.code} message={result.message} />;
 

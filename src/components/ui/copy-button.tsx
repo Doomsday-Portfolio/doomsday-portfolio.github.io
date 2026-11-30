@@ -14,7 +14,7 @@ export function CopyButton({ value, label }: { value: string; label: string }) {
       await navigator.clipboard.writeText(value);
       ok = true;
     } catch {
-      // Older browsers or a blocked clipboard API
+      // fallback if clipboard api is blocked
       const ta = document.createElement("textarea");
       ta.value = value;
       ta.style.cssText = "position:fixed;opacity:0";

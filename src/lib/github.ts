@@ -1,11 +1,4 @@
-/**
- * GitHub data layer - runs on the server only.
- *
- * - Public REST API works without a token (60 req/h per IP).
- * - Optional GITHUB_TOKEN (server env, never exposed to the client)
- *   raises the limit and enables the GraphQL contribution calendar.
- * - Runs at build time (static export), the deploy workflow rebuilds daily.
- */
+// runs at build time. GITHUB_TOKEN is optional, without it the limit is 60 requests per hour
 
 const API = "https://api.github.com";
 const USERNAME_RE = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
@@ -129,7 +122,7 @@ interface RawRepo {
 
 async function fetchAllRepos(username: string): Promise<RawRepo[]> {
   const all: RawRepo[] = [];
-  // Up to 300 repos - plenty for a personal portfolio, bounded for rate limits.
+  // max 300 repos
   for (let page = 1; page <= 3; page++) {
     const batch = await gh<RawRepo[]>(
       `/users/${username}/repos?type=owner&sort=pushed&per_page=100&page=${page}`,
@@ -185,11 +178,7 @@ async function fetchContributionsGraphQL(username: string): Promise<Contribution
   }
 }
 
-/**
- * Fallback without a token: GitHub's public contribution calendar fragment.
- * This is not a documented API; if the markup changes we simply return null
- * and the UI hides the graph instead of showing wrong data.
- */
+// without a token: scrape the public contribution calendar, returns null if that breaks
 async function fetchContributionsPublic(username: string): Promise<ContributionCalendar | null> {
   try {
     const res = await fetch(`https://github.com/users/${username}/contributions`, {
@@ -207,7 +196,7 @@ async function fetchContributionsPublic(username: string): Promise<ContributionC
     if (days.length < 7) return null;
     days.sort((a, b) => a.date.localeCompare(b.date));
 
-    // Group into weeks starting on Sunday, like GitHub does
+    // weeks start on sunday like on github
     const weeks: ContributionDay[][] = [];
     for (const day of days) {
       const weekday = new Date(`${day.date}T00:00:00Z`).getUTCDay();
@@ -277,7 +266,7 @@ async function fetchGitHubData(username: string): Promise<GitHubData> {
   };
 }
 
-/** Safe wrapper: never throws, errors are returned (and not cached). */
+// never throws, returns the error instead
 export async function getGitHubData(username: string): Promise<GitHubResult> {
   if (!USERNAME_RE.test(username)) {
     return { ok: false, code: "invalid_username", message: "No valid GitHub username configured." };
@@ -286,7 +275,7 @@ export async function getGitHubData(username: string): Promise<GitHubResult> {
     return { ok: true, data: await fetchGitHubData(username) };
   } catch (err) {
     if (err instanceof GitHubError) return { ok: false, code: err.code, message: err.message };
-    // Errors crossing the cache boundary may lose their class; recover the code from the name/message.
+    // error class can get lost, so guess from the message
     const message = err instanceof Error ? err.message : "Unknown error";
     const code: GitHubErrorCode = /rate limit/i.test(message)
       ? "rate_limited"

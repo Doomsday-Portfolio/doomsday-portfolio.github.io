@@ -1,9 +1,4 @@
-/**
- * Tech stack - edit freely. Only names and categories are listed;
- * no experience levels are shown on purpose.
- *
- * `icon` must be a key of the icon map in `src/components/ui/tech-icon.tsx`.
- */
+// icon has to exist in components/ui/tech-icon.tsx
 
 export type TechIconKey =
   | "javascript"

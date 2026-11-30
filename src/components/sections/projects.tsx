@@ -21,7 +21,6 @@ export function ProjectLinks({ project }: { project: Project }) {
   );
 }
 
-/** Screenshot if there is one, otherwise a plain title tile. Never a fake screenshot. */
 function Cover({ project: p }: { project: Project }) {
   if (p.image) {
     return (
@@ -97,7 +96,7 @@ export function Projects() {
       ) : (
         <ul className="grid gap-5 sm:grid-cols-2">
           {projects.map((p, i) => (
-            // With an odd number of projects the first one is shown wide, so the grid stays even.
+            // odd number -> first one wide so the grid is even
             <ProjectCard key={p.slug} project={p} wide={i === 0 && projects.length % 2 === 1} />
           ))}
         </ul>

@@ -5,7 +5,7 @@ const LEVEL_CLASS = ["bg-line", "bg-accent/30", "bg-accent/55", "bg-accent/80", 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export function ContributionGraph({ calendar }: { calendar: ContributionCalendar }) {
-  // Put a month label above the first week of each month, skipping labels that would overlap.
+  // skip month labels that would overlap
   const monthLabels: Array<{ index: number; label: string }> = [];
   let lastMonth = -1;
   calendar.weeks.forEach((week, i) => {

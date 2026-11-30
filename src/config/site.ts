@@ -1,35 +1,24 @@
-/**
- * Everything personal on the site lives here.
- *
- * The GitHub username can also be set with NEXT_PUBLIC_GITHUB_USERNAME.
- * It's not a secret, the optional GITHUB_TOKEN stays on the server.
- */
-
 export const siteConfig = {
   name: "Doomsday",
   role: "Full-Stack Developer",
   location: "Germany",
   age: 17,
   startedCodingAt: 9,
-  /** Shown in the profile card and the "right now" box. */
   learning: ["Kotlin", "HTML"],
-  /** Extra numbers for the stats strip. Only put real numbers here. */
+  // only real numbers
   stats: [{ value: "1.8k", label: "mod downloads on Modrinth" }],
 
-  /** Short intro under the name. */
   description:
     "I'm 17, from Germany and still in school. I mostly build small tools and apps that let people set things up the way they like.",
 
-  /** Set to false to hide the "open to new projects" line. */
   available: true,
 
   githubUsername: process.env.NEXT_PUBLIC_GITHUB_USERNAME || "triagesouth",
-  /** Public repos that should not show up in the repo list (the profile README repo has no code). */
-  githubHiddenRepos: ["Doomsday"] as string[],
+  // profile readme repo, no code in it
+  githubHiddenRepos: ["triagesouth"] as string[],
 
   discord: "triagesouth",
 
-  /** Public URL of the deployed site (SEO / OpenGraph). */
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
 
   about: [

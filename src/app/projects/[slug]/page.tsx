@@ -18,7 +18,6 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
 }
 
 export default function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
-  // params are awaited inside Suspense so navigation can show the shell right away
   return (
     <Suspense fallback={<div className="min-h-[60vh]" />}>
       <ProjectDetail params={params} />

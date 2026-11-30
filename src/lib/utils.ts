@@ -1,11 +1,9 @@
-/** Joins class names, skipping falsy values. */
 export function cn(...classes: Array<string | false | null | undefined>): string {
   return classes.filter(Boolean).join(" ");
 }
 
 const rtf = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
 
-/** "3 days ago" style formatting relative to `now`. */
 export function formatRelative(date: string | Date, now: number): string {
   const diff = (new Date(date).getTime() - now) / 1000;
   const units: Array<[Intl.RelativeTimeFormatUnit, number]> = [

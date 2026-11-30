@@ -1,10 +1,4 @@
-/**
- * Experience timeline - only add real entries.
- * While this list is empty, the section and its nav link are hidden.
- *
- * Example:
- * { kind: "work", title: "Developer", organization: "Company", period: "2025 - Present", description: "..." }
- */
+// timeline is hidden while this list is empty
 
 export type ExperienceKind = "work" | "education" | "certificate" | "opensource" | "milestone";
 
