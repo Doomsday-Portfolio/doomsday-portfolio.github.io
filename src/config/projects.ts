@@ -50,6 +50,7 @@ export const projects: Project[] = [
     tech: ["Java", "Fabric", "Minecraft"],
     liveUrl: "https://modrinth.com/mod/cctl-tiertagger",
     liveLabel: "modrinth",
+    image: "/projects/cctl-tiertagger.png",
     details: {
       problem:
         "In PvP you want to know who you're up against. Looking up every player's tier on a website mid-game isn't really an option.",
