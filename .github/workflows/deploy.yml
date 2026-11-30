@@ -19,6 +19,8 @@ concurrency:
 
 jobs:
   build:
+    # only the pages repo deploys, the code repo is private
+    if: github.repository == 'Doomsday-Portfolio/doomsday-portfolio.github.io'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
