@@ -1,21 +1,14 @@
 import Image from "next/image";
-import { connection } from "next/server";
 import { siteConfig } from "@/config/site";
 import { getGitHubData, type GitHubRepo } from "@/lib/github";
 import { languageColor } from "@/lib/language-colors";
-import { formatNumber, formatRelative } from "@/lib/utils";
+import { formatNumber } from "@/lib/utils";
 import { ContributionGraph } from "./contribution-graph";
 import { GitHubError } from "./github-error";
 
 const MAX_REPOS = 6;
 
-/** Opts out of prerendering and returns the current request time. */
-async function requestTime(): Promise<number> {
-  await connection();
-  return Date.now();
-}
-
-function RepoRow({ repo, now }: { repo: GitHubRepo; now: number }) {
+function RepoRow({ repo }: { repo: GitHubRepo }) {
   return (
     <li className="py-4">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
@@ -30,7 +23,9 @@ function RepoRow({ repo, now }: { repo: GitHubRepo; now: number }) {
             </span>
           )}
           {repo.stars > 0 && <span>★ {formatNumber(repo.stars)}</span>}
-          <time dateTime={repo.updatedAt}>{formatRelative(repo.updatedAt, now)}</time>
+          <time dateTime={repo.updatedAt}>
+            {new Date(repo.updatedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+          </time>
         </span>
       </div>
       {repo.description && <p className="mt-1 text-sm text-muted">{repo.description}</p>}
@@ -39,8 +34,7 @@ function RepoRow({ repo, now }: { repo: GitHubRepo; now: number }) {
 }
 
 export async function GitHubContent({ username }: { username: string }) {
-  // Rendered per request (from the cache), so a failed fetch is never baked into the page.
-  const now = await requestTime();
+  // Fetched once at build time.
   const result = await getGitHubData(username);
   if (!result.ok) return <GitHubError code={result.code} message={result.message} />;
 
@@ -76,7 +70,7 @@ export async function GitHubContent({ username }: { username: string }) {
         <div>
           <ul className="divide-y divide-line border-y border-line">
             {shown.map((repo) => (
-              <RepoRow key={repo.name} repo={repo} now={now} />
+              <RepoRow key={repo.name} repo={repo} />
             ))}
           </ul>
           <a

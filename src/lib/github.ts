@@ -4,9 +4,8 @@
  * - Public REST API works without a token (60 req/h per IP).
  * - Optional GITHUB_TOKEN (server env, never exposed to the client)
  *   raises the limit and enables the GraphQL contribution calendar.
- * - Results are cached with `use cache` for one hour.
+ * - Runs at build time (static export), the deploy workflow rebuilds daily.
  */
-import { cacheLife, cacheTag } from "next/cache";
 
 const API = "https://api.github.com";
 const USERNAME_RE = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
@@ -227,9 +226,6 @@ async function fetchContributionsPublic(username: string): Promise<ContributionC
 }
 
 async function fetchGitHubData(username: string): Promise<GitHubData> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("github");
 
   const [user, rawRepos, contributions] = await Promise.all([
     gh<RawUser>(`/users/${username}`),
