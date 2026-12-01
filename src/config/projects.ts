@@ -70,21 +70,22 @@ export const projects: Project[] = [
     slug: "crystalkit",
     name: "crystalkit",
     description:
-      "Client mod with a bunch of small tweaks for crystal PvP. Faster crystals, totem pop counter, low fire and less explosion lag.",
-    tech: ["Java", "Fabric", "Mixin", "Minecraft"],
+      "Client mod for crystal and anchor PvP with 12 tweaks you can switch on and off. Works on Minecraft 1.21 up to 26.3.",
+    tech: ["Java", "Fabric", "Mixin", "Gradle"],
     githubUrl: "https://github.com/triagesouth/crystalkit",
+    image: "/projects/crystalkit.png",
     details: {
       problem:
-        "For crystal PvP you usually end up with five different mods for small things, and crystal spam still kills your fps.",
+        "For crystal PvP you usually end up with five different mods for small things, each only for some versions, and crystal spam still kills your fps.",
       solution:
-        "One mod with all of it, every feature can be turned on or off with /crystalkit. Nothing plays for you, it only changes what you see.",
+        "One mod with all of it, for 17 Minecraft versions from one code base. Most code is shared, only a few small classes differ per version. Nothing plays for you, it only changes what you see.",
       highlights: [
-        "Hit crystals disappear right away instead of waiting for the server",
-        "Chat message for every totem pop, with the count",
-        "Totems left shown next to the hotbar",
-        "Lower fire overlay and smaller totem animation",
+        "Hit crystals and blown up anchors disappear right away instead of waiting for the server",
+        "Totem pop counter in chat or above the hotbar",
+        "Counters for totems, crystals, anchors, glowstone and more next to the hotbar",
+        "Lower or no fire overlay, smaller or no totem animation",
         "Caps explosion particles so crystal spam doesn't eat your fps",
-        "Hides your own potion swirls in first person",
+        "Tested in the real game with Fabric's client gametests",
       ],
     },
   },
