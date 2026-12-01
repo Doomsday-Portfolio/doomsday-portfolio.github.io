@@ -67,6 +67,28 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "crystalkit",
+    name: "crystalkit",
+    description:
+      "Client mod with a bunch of small tweaks for crystal PvP. Faster crystals, totem pop counter, low fire and less explosion lag.",
+    tech: ["Java", "Fabric", "Mixin", "Minecraft"],
+    githubUrl: "https://github.com/triagesouth/crystalkit",
+    details: {
+      problem:
+        "For crystal PvP you usually end up with five different mods for small things, and crystal spam still kills your fps.",
+      solution:
+        "One mod with all of it, every feature can be turned on or off with /crystalkit. Nothing plays for you, it only changes what you see.",
+      highlights: [
+        "Hit crystals disappear right away instead of waiting for the server",
+        "Chat message for every totem pop, with the count",
+        "Totems left shown next to the hotbar",
+        "Lower fire overlay and smaller totem animation",
+        "Caps explosion particles so crystal spam doesn't eat your fps",
+        "Hides your own potion swirls in first person",
+      ],
+    },
+  },
+  {
     slug: "modsync",
     name: "modsync",
     description:
