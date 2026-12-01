@@ -5,6 +5,7 @@ export type TechIconKey =
   | "typescript"
   | "python"
   | "kotlin"
+  | "lua"
   | "go"
   | "rust"
   | "java"
@@ -43,6 +44,7 @@ export const techStack: TechCategory[] = [
       { name: "Java", icon: "java" },
       { name: "C#", icon: "csharp" },
       { name: "Kotlin", icon: "kotlin" },
+      { name: "Lua", icon: "lua" },
     ],
   },
   {

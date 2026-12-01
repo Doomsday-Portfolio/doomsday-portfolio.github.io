@@ -67,6 +67,73 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "modsync",
+    name: "modsync",
+    description:
+      "Command line tool that keeps a Minecraft mods folder up to date. Installs mods from Modrinth together with every mod they need.",
+    tech: ["Java", "Gradle", "Modrinth API"],
+    githubUrl: "https://github.com/triagesouth/modsync",
+    image: "/projects/modsync.png",
+    details: {
+      problem:
+        "Updating mods by hand means opening every mod page, checking if there's a version for your Minecraft version, downloading it and hoping you didn't forget a library it needs.",
+      solution:
+        "modsync reads the mods you already have, looks them up on Modrinth by their file hash and does the rest: updates, dependencies, removing. Everything it changes gets backed up first.",
+      highlights: [
+        "Recognizes mods you already have, even ones you downloaded yourself",
+        "Pulls in required mods automatically and warns about mods that don't work together",
+        "Stays on stable versions unless you ask for betas",
+        "Checks every download against its hash before replacing anything",
+        "Won't remove a mod that another mod still needs",
+        "Works with Fabric, Quilt, Forge and NeoForge",
+      ],
+    },
+  },
+  {
+    slug: "tabinfo",
+    name: "TabInfo",
+    description:
+      "Server side Fabric mod that shows TPS, MSPT and everyone's ping in the tab list. Players don't need to install anything.",
+    tech: ["Java", "Fabric", "Mixin", "Minecraft"],
+    githubUrl: "https://github.com/triagesouth/tabinfo",
+    details: {
+      problem:
+        "When a server lags, players ask if it's them or the server. Normally only someone with console access can check.",
+      solution:
+        "The mod measures the tick rate itself and writes it into the tab list header and footer, next to a ping in ms for every player. Header, footer and colors are all in one config file.",
+      highlights: [
+        "TPS over 5 seconds, 1, 5 and 15 minutes from one ring buffer",
+        "Numbers turn yellow or red when things get slow",
+        "Color codes, hex colors and placeholders in the config",
+        "/tps for everyone, /tabinfo reload for ops",
+        "Ping next to names with a mixin, no client mod needed",
+      ],
+    },
+  },
+  {
+    slug: "ccpm",
+    name: "ccpm",
+    description:
+      "Package manager for ComputerCraft computers in Minecraft. Install Lua programs and libraries with one command, dependencies included.",
+    tech: ["Lua", "ComputerCraft", "JSON"],
+    githubUrl: "https://github.com/triagesouth/ccpm",
+    image: "/projects/ccpm.png",
+    details: {
+      problem:
+        "Sharing programs between ComputerCraft computers usually means copying pastebin codes around, and nothing keeps track of versions or what a program needs to run.",
+      solution:
+        "ccpm downloads a package list from GitHub, works out which versions fit together and installs them. It's a single Lua file you get with one wget command in game.",
+      highlights: [
+        "Version ranges like npm (^1.2, ~1.0, >=1.0 <2.0)",
+        "Dependency solver that backs up and tries older versions when there's a conflict",
+        "Checks size and checksum of every download, nothing gets written if one fails",
+        "Removes dependencies nobody needs anymore",
+        "Own JSON parser and checksum since ComputerCraft doesn't have them",
+        "Tests run outside of Minecraft on Lua 5.2 to 5.4",
+      ],
+    },
+  },
+  {
     slug: "pulse",
     name: "Pulse",
     description:
