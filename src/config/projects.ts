@@ -111,6 +111,46 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "spikelog",
+    name: "spikelog",
+    description:
+      "Server mod that catches lag spikes and writes down what caused them, even when nobody was watching.",
+    tech: ["Java", "Fabric", "Minecraft"],
+    githubUrl: "https://github.com/triagesouth/spikelog",
+    details: {
+      problem:
+        "Lag spikes are random. By the time you start a profiler it's over, and players just say \"the server lagged\".",
+      solution:
+        "When a tick gets slow, the mod checks every few ms what the server thread is doing. After the tick it saves a short report and tells ops in chat.",
+      highlights: [
+        "Says what it was: saving chunks, worldgen, pathfinding, hoppers, redstone and more",
+        "Names the mod if a mod caused it",
+        "Writes a report even if the server freezes completely",
+        "Normal ticks are never sampled, so it costs basically nothing",
+      ],
+    },
+  },
+  {
+    slug: "chunkcap",
+    name: "chunkcap",
+    description:
+      "Server mod that limits how many mobs can be in one chunk, so big farms can't lag the server.",
+    tech: ["Java", "Fabric", "Mixin", "Minecraft"],
+    githubUrl: "https://github.com/triagesouth/chunkcap",
+    details: {
+      problem:
+        "A few players with huge chicken or cow farms can drag the whole server down.",
+      solution:
+        "Once a chunk is full, new mobs can't spawn or breed there anymore. Mobs that are already there stay, nothing gets deleted.",
+      highlights: [
+        "Limit per mob type and for all mobs together",
+        "Own limits for single mobs, named mobs always get through",
+        "/chunkcap top shows where the farms are",
+        "Counts each chunk once per tick, not once per spawn",
+      ],
+    },
+  },
+  {
     slug: "ccpm",
     name: "ccpm",
     description:
